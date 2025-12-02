@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alqahtani Medical Services - Excellence in Riyadh Healthcare</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 25px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #dc3545;
+            font-weight: 600;
+            padding: 15px 0;
+            display: block;
+            transition: color 0.3s, transform 0.3s;
+            font-size: 1.1em;
+        }
+        nav a:hover {
+            color: #b02a37;
+            transform: scale(1.05);
+        }
+        header {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.8), rgba(32, 201, 151, 0.8)), url('https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 180px 20px;
+            position: relative;
+            animation: fadeIn 1.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 30px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #dc3545;
+            position: relative;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            animation: pulse 3s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 6px 12px rgba(0,0,0,0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 16px rgba(0,0,0,0.4); }
+            100% { transform: scale(1); box-shadow: 0 6px 12px rgba(0,0,0,0.3); }
+        }
+        .logo::before {
+            content: "✚";
+            position: absolute;
+            font-size: 2.2em;
+            color: #28a745;
+        }
+        .logo::after {
+            content: "A";
+            position: absolute;
+            font-size: 1.7em;
+            color: #fff;
+            background: #dc3545;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            top: 12px;
+            right: 12px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            font-weight: 700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+        }
+        header p {
+            font-size: 1.4em;
+            margin-top: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        .btn {
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            margin-top: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background: #b02a37;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        section {
+            max-width: 1300px;
+            margin: 80px auto;
+            padding: 70px 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        section h2 {
+            color: #dc3545;
+            font-size: 2.8em;
+            margin-bottom: 35px;
+            text-align: center;
+            border-bottom: 4px solid #dc3545;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        section p, section ul {
+            font-size: 1.2em;
+            text-align: justify;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 35px;
+        }
+        ul li::before {
+            content: "✔";
+            color: #dc3545;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .image-gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .image-gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .testimonial {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .testimonial:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .team-member {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .team-member:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            object-fit: cover;
+            border: 3px solid #dc3545;
+        }
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: #333;
+            color: white;
+            font-size: 1em;
+        }
+        a {
+            color: #dc3545;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#vision">Vision 2030</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="logo"></div>
+        <h1>Alqahtani Medical Services</h1>
+        <p>Leading Healthcare Innovation in Riyadh</p>
+        <a href="#contact" class="btn">Get in Touch</a>
+    </header>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Alqahtani Medical Services stands as Riyadh's premier healthcare provider, blending tradition with cutting-edge innovation. Founded in 2025, our dedicated team of over 50 specialists offers personalized, compassionate care across a wide range of medical disciplines. We leverage the latest technology to ensure accurate diagnoses and effective treatments, all while maintaining a patient-centric approach that prioritizes your well-being and comfort.</p>
+        <p>Our state-of-the-art facilities in the heart of Riyadh's Al Faisaliyah District are equipped with advanced medical tools, making us a trusted partner for families and individuals seeking reliable healthcare solutions.</p>
+        <div class="image-gallery">
+            <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hospital Exterior">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Hospital Room">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Medical Equipment">
+        </div>
+    </section>
+
+    <section id="vision">
+        <h2>Vision 2030: Shaping Riyadh's Healthcare Future</h2>
+        <p>In alignment with Saudi Arabia's ambitious Vision 2030, Alqahtani Medical Services is committed to revolutionizing healthcare in Riyadh and beyond. Our forward-looking strategy focuses on:</p>
+        <ul>
+            <li>Integrating AI-driven diagnostics and telemedicine to provide seamless, accessible care for all residents.</li>
+            <li>Implementing sustainable practices, including eco-friendly facilities and green energy initiatives, to support national environmental goals.</li>
+            <li>Fostering global partnerships for medical research and education, establishing Riyadh as a leading health innovation hub.</li>
+            <li>Developing community-focused preventive programs to enhance overall health and vitality across the Kingdom.</li>
+        </ul>
+        <p class="highlight">Together, we are pioneering a healthier, more prosperous future for Riyadh.</p>
+        <div class="image-gallery">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Surgical Operation">
+            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Medical Team in Action">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Advanced Surgery Room">
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <ul>
+            <li>Comprehensive General Consultations and Preventive Health Screenings</li>
+            <li>Advanced Diagnostic Imaging (MRI, CT, X-Ray) and Laboratory Testing</li>
+            <li>Specialized Treatments in Cardiology, Pediatrics, Orthopedics, and Gynecology</li>
+            <li>24/7 Emergency Care, Intensive Care Units, and Telemedicine Consultations</li>
+            <li>Rehabilitation Services and Wellness Programs</li>
+        </ul>
+        <div class="image-gallery">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Diagnostic Imaging">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Emergency Care">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rehabilitation">
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>What Our Patients Say</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p>"Exceptional care and professionalism. Alqahtani Medical Services truly cares about their patients."</p>
+                <p>- Ahmed Al-Rashid, Riyadh</p>
+            </div>
+            <div class="testimonial">
+                <p>"The telemedicine services made it so easy to get expert advice from home. Highly recommend!"</p>
+                <p>- Fatima Al-Zahra, Riyadh</p>
+            </div>
+            <div class="testimonial">
+                <p>"Outstanding facilities and a compassionate team. They've been a lifesaver for my family."</p>
+                <p>- Khalid Al-Mansoori, Riyadh</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <h2>Meet Our Expert Team</h2>
+        <div class="team">
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Dr. Sarah Alqahtani">
+                <h3>Dr. Sarah Alqahtani</h3>
+                <p>Chief Medical Officer</p>
+                <p>Specialist in Internal Medicine with 15+ years of experience.</p>
+            </div>
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Dr. Omar Al-Faisal">
+                <h3>Dr. Omar Al-Faisal</h3>
+                <p>Head of Cardiology</p>
+                <p>Expert in cardiovascular care, leading our heart health initiatives.</p>
+            </div>
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1594824804732-ca8db723f8fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Nurse Layla Al-Harbi">
+                <h3>Nurse Layla Al-Harbi</h3>
+                <p>Patient Care Coordinator</p>
+                <p>Dedicated to ensuring compassionate and efficient care for all patients.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: <a href="mailto:info@alqahtanimedical.com">info@alqahtanimedical.com</a></p>
+        <p>Phone: +966 537658431</p>
+        <p>Address: Prince Bander Street, Al Faisaliyah District, Riyadh, Saudi Arabia</p>
+        <p>Visit us or call for appointments. We're here to serve Riyadh's healthcare needs.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Alqahtani Medical Services. All rights reserved. | Inspiring Health, Empowering Riyadh</p>
+    </footer>
+
+    <script>
+        // Dynamic scroll animations
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
